@@ -37,3 +37,9 @@ _scene_backups/
 # Systeme
 .DS_Store
 Thumbs.db
+
+# Builds du jeu (executable Linux genere par Unity)
+UnityPlayer.so
+*.x86_64
+*_Data/
+*_BurstDebugInformation_DoNotShip/
