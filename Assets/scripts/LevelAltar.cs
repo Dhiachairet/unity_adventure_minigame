@@ -3,14 +3,18 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Autel de fin de niveau. Il reste gris tant que tous les squelettes ne sont pas morts,
+/// Autel de fin de niveau. Il reste gris tant que tous les ennemis ne sont pas morts,
 /// puis il brille ; le joueur marche dessus pour passer au niveau suivant.
+/// Les ennemis sont comptes au lancement : ajouter ou supprimer un ennemi dans la
+/// scene ne demande aucun reglage (avant, un nombre faux bloquait l'autel pour toujours).
 /// </summary>
 public class LevelAltar : MonoBehaviour
 {
     [Header("Niveau")]
     public string nextSceneName = "Room2";
-    public int totalEnemies = 1; // nombre de squelettes a tuer dans cette salle
+    [Tooltip("Compte tout seul les ennemis de la salle au lancement (recommande)")]
+    public bool countEnemiesAutomatically = true;
+    public int totalEnemies = 1; // ennemis a tuer ; recalcule au lancement si le comptage auto est actif
 
     [Header("Visuel")]
     public SpriteRenderer altarSprite;
@@ -25,9 +29,16 @@ public class LevelAltar : MonoBehaviour
     {
         if (altarSprite != null)
             altarSprite.color = inactiveColor;
+
+        if (countEnemiesAutomatically)
+            totalEnemies = FindObjectsOfType<EnemyStats>().Length; // ennemis actifs uniquement
+
+        // salle sans ennemi : l'autel est ouvert tout de suite
+        if (totalEnemies <= 0)
+            ActivateAltar();
     }
 
-    /// <summary>Appele par EnemyStats a chaque squelette tue.</summary>
+    /// <summary>Appele par EnemyStats a chaque ennemi tue.</summary>
     public void RegisterEnemyDefeat()
     {
         enemiesDefeated++;
