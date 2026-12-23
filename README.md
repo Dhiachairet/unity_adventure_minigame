@@ -1,54 +1,56 @@
 # Path of the Knight
 
-Petit RPG 2D en vue de dessus fait avec Unity.
+A top-down 2D action RPG made with Unity (C#). Fight skeletons and goblins through three rooms, clear each room to light the altar that opens the next one, and defeat the Dark Knight boss.
 
-*A top-down 2D action RPG made with Unity (C#): fight skeletons and goblins through three rooms, clear each room to light the altar that opens the next one, and defeat the Dark Knight boss.*
-
-## Auteurs
+## Authors
 
 - **Saif Rbai** ([SaifRbai](https://github.com/SaifRbai))
 - **Mohamed Dhia Chairet** ([Dhiachairet](https://github.com/Dhiachairet))
 
 ## Gameplay
 
-- Déplacement et attaque au corps à corps (`PlayerMovement`, `PlayerCombat`, `PlayerStats`)
-- Ennemis avec IA de poursuite et barres de vie (`EnemyAI`, `EnemyStats`, `SkeletonHealthBar`)
-- Boss Dark Knight avec projectiles et barre de vie (`BossAI`, `BossProjectile`, `BossHealthBar`)
-- Autel de fin de salle qui compte tout seul les ennemis et s'allume quand la salle est vidée (`LevelAltar`)
-- Caméra qui suit le joueur dans les limites de la carte (`CameraFollow`, `MapBounds`)
-- Menus : écran titre, game over et victoire
+- Movement and melee attacks (`PlayerMovement`, `PlayerCombat`, `PlayerStats`)
+- Enemies that chase the player, with health bars (`EnemyAI`, `EnemyStats`, `SkeletonHealthBar`)
+- Dark Knight boss with projectiles and a health bar (`BossAI`, `BossProjectile`, `BossHealthBar`)
+- End-of-room altar that counts the enemies by itself and lights up once the room is cleared (`LevelAltar`)
+- Camera that follows the player within the map bounds (`CameraFollow`, `MapBounds`)
+- Menus: title screen, game over and victory
 
-## Prérequis
+## Requirements
 
 - [Unity Hub](https://unity.com/download)
-- **Unity 2022.3.62f3** (installer cette version exacte depuis Unity Hub → *Installs* → *Install Editor* → onglet *Archive* si elle n'apparaît pas)
+- **Unity 2022.3.62f3** (install this exact version from Unity Hub → *Installs* → *Install Editor*, under the *Archive* tab if it isn't listed)
 - Git
 
-## Ouvrir le jeu dans Unity
+## Open the game in Unity
 
-1. Cloner le dépôt :
+1. Clone the repository:
    ```bash
    git clone https://github.com/Dhiachairet/unity_adventure_minigame.git
    ```
-2. Ouvrir **Unity Hub** → **Add** → **Add project from disk** → choisir le dossier `unity_adventure_minigame`.
-3. Cliquer sur le projet pour l'ouvrir avec Unity **2022.3.62f3**.
-   La première ouverture prend quelques minutes (Unity recrée le dossier `Library/`).
-4. Dans la fenêtre **Project**, ouvrir `Assets/Scenes/MainMenu.unity` (double-clic).
-5. Appuyer sur **Play** ▶ en haut de l'éditeur.
+2. Open **Unity Hub** → **Add** → **Add project from disk** → pick the `unity_adventure_minigame` folder.
+3. Click the project to open it with Unity **2022.3.62f3**.
+   The first launch takes a few minutes while Unity rebuilds the `Library/` folder.
+4. In the **Project** window, open `Assets/Scenes/MainMenu.unity` (double-click).
+5. Press **Play** ▶ at the top of the editor.
 
-> Si le jeu démarre dans une autre scène ou si l'écran est vide, vérifier que la scène ouverte est bien `MainMenu`.
+> If the game starts in another scene or the screen is empty, check that the open scene is `MainMenu`.
 
-## Contrôles
+## Controls
 
-| Touche | Action |
+| Key | Action |
 |---|---|
-| Flèches directionnelles / WASD | Se déplacer |
-| Espace | Attaquer |
+| Arrow keys / WASD | Move |
+| Space | Attack |
 
-## Scènes
+## Scenes
 
-`MainMenu` → `Room1` → `Room2` → `Room3` → `Victory` (ou `GameOver` si le joueur meurt).
+`MainMenu` → `Room1` → `Room2` → `Room3` → `Victory` (or `GameOver` if the player dies).
 
-## Créer un exécutable (optionnel)
+## Build an executable (optional)
 
-**File → Build Settings** → choisir la plateforme (Windows / Linux / Mac) → **Build**.
+**File → Build Settings** → pick the platform (Windows / Linux / Mac) → **Build**.
+
+## Project report
+
+`Rapport_Path_of_the_Knight.docx` is the project report (in French).
